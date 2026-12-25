@@ -1,53 +1,35 @@
-Copiloto — Demo
-C
-COPILOTO
-Tu trabajo, tus reglas.
-● SIMULACIÓN · DATOS FICTICIOS
-Panel del conductor
-Evaluá ofertas, cuidá tu seguridad y medí lo que realmente te queda. No se conecta a Uber Driver.
-Oferta entrante
-ANÁLISIS LISTO
-GANANCIA ESTIMADA NETA
-$5.420
-CONVENIENTE
-●
-│
-●
-Adrogué centro
-Recogida · 1,8 km · 6 min
-Lomas de Zamora
-Destino · 8,4 km · 19 min
-Pago estimado$9.800
-Distancia total10,2 km
-Tiempo total25 min
-Neto por hora$13.008
-Neto por km$531
-Costo estimado$4.380
-✓ Riesgo orientativo bajo según tus zonas marcadas. No garantiza la seguridad del pasajero ni del destino.
-Yo doy el OKDescartar
-Tu economía real
-Objetivo mensualUSD 400
-Acumulado simulado$186.500
-Reserva mantenimiento$42.000
-Progreso ilustrativo del objetivo
-46% del objetivoSin promesa de ingresos
-Filtros personales
-Mínimo neto por hora ($)
-Mínimo neto por km ($)
-Consumo ciudad (km/l)
-Nafta ($/litro)
-Reserva desgaste por km ($)
-Valores ficticios: reemplazalos por tus costos reales.
-Seguridad primero
-Evitar zonas que marqué
-Alertar destinos aislados
-Compartir ubicación al iniciar
-Recordatorio de pausa
-La seguridad no se reduce a un puntaje: ante una señal preocupante, la app alerta y vos decidís.
-Registro de jornada
-Tiempo conectado1 h 42 min
-Tiempo con pasajero1 h 08 min
-Kilómetros totales31,6 km
-Ganancia neta estimada$18.240
-Horas sin viaje34 min
-Prototipo visual · Sin conexión con Uber · No recopila datos reales
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101713"><title>Copiloto — Demo</title>
+<style>
+:root{--bg:#0d1310;--p:#151e19;--p2:#1b2821;--line:#2b3a31;--t:#eef5ef;--m:#9aaba0;--g:#a7f06b;--a:#ffd166;--r:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#203326,transparent 34%),var(--bg);color:var(--t);font:15px/1.45 system-ui,sans-serif}.wrap{max-width:1050px;margin:auto;padding:20px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:var(--g);color:#14200f;display:grid;place-items:center;font-size:22px;font-weight:900}.muted,.sub{color:var(--m)}.sub{font-size:12px}.pill,.tag{border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:11px;color:var(--g)}h1{font-size:32px;margin:24px 0 6px}.intro{color:var(--m);margin:0 0 20px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.card{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:15px}.card h2{font-size:16px;margin:0 0 14px}.offer{background:linear-gradient(130deg,#1b2c1c,#17221b);border:1px solid #45613c;border-radius:15px;padding:15px}.big{font-size:31px;font-weight:800;color:var(--g)}.route{display:flex;gap:12px;margin:14px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.metric{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:11px}.metric span{display:block;color:var(--m);font-size:11px}.metric strong{display:block;font-size:17px;margin-top:4px}.status{padding:11px;border:1px solid #3a5140;background:#202d24;border-radius:12px;margin-top:12px;font-size:12px}.warn{background:#30291a;border-color:#5e4d28;color:#ffe0a0}.actions{display:flex;gap:9px;margin-top:13px}.btn{border:0;border-radius:11px;padding:12px;font-weight:750;cursor:pointer}.primary{background:var(--g);color:#14200f;flex:1}.secondary{background:#27342c;color:var(--t);border:1px solid var(--line)}.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--m);font-size:11px;margin-bottom:5px}.field input{width:100%;padding:10px;border-radius:9px;background:#0f1712;border:1px solid var(--line);color:var(--t)}.full{grid-column:1/-1}.switchrow,.item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.switch{width:42px;height:24px;border:0;border-radius:99px;background:#3b4940;position:relative}.switch:after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%}.switch.on{background:#557d3b}.switch.on:after{left:21px}.bar{height:8px;background:#29352e;border-radius:9px;overflow:hidden;margin:9px 0}.bar i{display:block;width:46%;height:100%;background:var(--g)}.foot{text-align:center;color:#74847a;font-size:11px;margin:15px}.toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#eaf5e9;color:#152017;padding:12px;border-radius:12px;font-weight:bold;max-width:90%}
+@media(max-width:740px){.wrap{padding:14px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:27px}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">C</div><div><b>COPILOTO</b><div class="sub">Tu trabajo, tus reglas.</div></div></div><div class="pill">● SIMULACIÓN · DATOS FICTICIOS</div></header>
+<h1>Panel del conductor</h1><p class="intro">Evaluá ofertas, cuidá tu seguridad y medí lo que realmente te queda. No se conecta a Uber Driver.</p>
+<div class="grid"><main>
+<section class="card"><div class="row"><h2>Oferta entrante</h2><span class="tag">ANÁLISIS LISTO</span></div><div class="offer">
+<div class="row"><div><div class="sub">GANANCIA ESTIMADA NETA</div><div class="big" id="net">$5.420</div></div><span class="tag" id="verdict">CONVENIENTE</span></div>
+<div class="route"><div style="color:var(--g)">●<br>│<br>●</div><div><b>Adrogué centro</b><div class="sub">Recogida · 1,8 km · 6 min</div><b>Lomas de Zamora</b><div class="sub">Destino · 8,4 km · 19 min</div></div></div>
+<div class="metrics"><div class="metric"><span>Pago estimado</span><strong>$9.800</strong></div><div class="metric"><span>Distancia total</span><strong>10,2 km</strong></div><div class="metric"><span>Tiempo total</span><strong>25 min</strong></div><div class="metric"><span>Neto por hora</span><strong id="hourly">$13.008</strong></div><div class="metric"><span>Neto por km</span><strong id="perkm">$531</strong></div><div class="metric"><span>Costo estimado</span><strong id="cost">$4.380</strong></div></div>
+<div class="status">✓ Riesgo orientativo bajo según tus zonas marcadas. No garantiza la seguridad del pasajero ni del destino.</div>
+<div class="actions"><button class="btn primary" onclick="toast('Simulación: confirmación manual. No se envió ninguna acción a Uber.')">Yo doy el OK</button><button class="btn secondary" onclick="toast('Oferta descartada en esta simulación.')">Descartar</button></div></div></section>
+<section class="card"><h2>Tu economía real</h2><div class="metrics"><div class="metric"><span>Objetivo mensual</span><strong>USD 400</strong></div><div class="metric"><span>Acumulado simulado</span><strong style="color:var(--g)">$186.500</strong></div><div class="metric"><span>Reserva mantenimiento</span><strong>$42.000</strong></div></div><div class="sub" style="margin-top:12px">Progreso ilustrativo del objetivo</div><div class="bar"><i></i></div><div class="row sub"><span>46% del objetivo</span><span>Sin promesa de ingresos</span></div></section>
+</main><aside>
+<section class="card"><h2>Filtros personales</h2><div class="settings">
+<div class="field"><label>Mínimo neto por hora ($)</label><input id="minhour" type="number" value="10000" oninput="recalc()"></div>
+<div class="field"><label>Mínimo neto por km ($)</label><input id="minkm" type="number" value="450" oninput="recalc()"></div>
+<div class="field"><label>Consumo ciudad (km/l)</label><input id="consumption" type="number" value="10.5" step=".1" oninput="recalc()"></div>
+<div class="field"><label>Nafta ($/litro)</label><input id="fuel" type="number" value="1300" oninput="recalc()"></div>
+<div class="field full"><label>Reserva desgaste por km ($)</label><input id="wear" type="number" value="180" oninput="recalc()"></div></div><p class="sub">Valores ficticios: reemplazalos por tus costos reales.</p></section>
+<section class="card"><h2>Seguridad primero</h2>
+<div class="switchrow"><span>Evitar zonas que marqué</span><button class="switch on" onclick="toggle(this)"></button></div><div class="switchrow"><span>Alertar destinos aislados</span><button class="switch on" onclick="toggle(this)"></button></div><div class="switchrow"><span>Compartir ubicación al iniciar</span><button class="switch" onclick="toggle(this)"></button></div><div class="switchrow"><span>Recordatorio de pausa</span><button class="switch on" onclick="toggle(this)"></button></div>
+<div class="status warn">La seguridad no se reduce a un puntaje: ante una señal preocupante, la app alerta y vos decidís.</div></section>
+<section class="card"><h2>Registro de jornada</h2><div class="item"><span>Tiempo conectado</span><b>1 h 42 min</b></div><div class="item"><span>Tiempo con pasajero</span><b>1 h 08 min</b></div><div class="item"><span>Kilómetros totales</span><b>31,6 km</b></div><div class="item"><span>Ganancia neta estimada</span><b style="color:var(--g)">$18.240</b></div><div class="item"><span>Horas sin viaje</span><b>34 min</b></div></section>
+</aside></div><div class="foot">Prototipo visual · Sin conexión con Uber · No recopila datos reales</div></div><div class="toast" id="toast"></div>
+<script>
+function toggle(e){e.classList.toggle('on')}
+function fmt(n){return '$'+Math.round(n).toLocaleString('es-AR')}
+function recalc(){let km=10.2,mins=25,fare=9800,c=Math.max(.1,+document.getElementById('consumption').value||10.5),f=Math.max(0,+document.getElementById('fuel').value||0),w=Math.max(0,+document.getElementById('wear').value||0),cost=km/c*f+km*w,net=fare-cost,h=net/(mins/60),k=net/km;document.getElementById('cost').textContent=fmt(cost);document.getElementById('net').textContent=fmt(net);document.getElementById('hourly').textContent=fmt(h);document.getElementById('perkm').textContent=fmt(k);let ok=h>=(+document.getElementById('minhour').value||0)&&k>=(+document.getElementById('minkm').value||0);let v=document.getElementById('verdict');v.textContent=ok?'CONVENIENTE':'NO CONVIENE';v.style.color=ok?'var(--g)':'var(--a)'}
+function toast(s){let e=document.getElementById('toast');e.textContent=s;e.style.display='block';clearTimeout(window.tm);window.tm=setTimeout(()=>e.style.display='none',3000)}recalc();
+</script></body></html>
