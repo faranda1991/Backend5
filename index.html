@@ -1,44 +1,68 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101713"><title>Copiloto flotante — Demo</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101713"><title>Copiloto · Radar de viajes</title>
 <style>
-:root{--green:#a7f06b;--ink:#101713;--muted:#9aa79f;--line:#344239}
-*{box-sizing:border-box}body{margin:0;background:#111;color:#f3f6f3;font:14px/1.4 system-ui,sans-serif;min-height:100vh}
-.app{min-height:100vh;background:linear-gradient(180deg,#202b27 0%,#18221e 42%,#111815 100%);position:relative;overflow:hidden}
-.top{height:58px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#101713;border-bottom:1px solid #303b35}
-.brand{font-weight:800;letter-spacing:.5px}.online{font-size:12px;color:var(--green)}
-.map{position:absolute;inset:58px 0 0;background-color:#dce2d9;background-image:linear-gradient(28deg,transparent 47%,#c2ccc0 48%,#c2ccc0 50%,transparent 51%),linear-gradient(112deg,transparent 46%,#c2ccc0 47%,#c2ccc0 49%,transparent 50%),linear-gradient(5deg,transparent 45%,#cbd4ca 46%,#cbd4ca 48%,transparent 49%);background-size:190px 150px,230px 190px,170px 210px;opacity:.95}
-.road{position:absolute;background:#fff;border:1px solid #c8d0c7;box-shadow:0 0 0 1px #fff}.r1{width:130%;height:19px;top:34%;left:-10%;transform:rotate(-13deg)}.r2{width:120%;height:17px;top:67%;left:-10%;transform:rotate(19deg)}.r3{height:130%;width:18px;left:65%;top:-10%;transform:rotate(17deg)}
-.maplabel{position:absolute;color:#778278;font-size:11px;font-weight:650}.l1{top:20%;left:12%}.l2{top:51%;right:9%}.l3{bottom:18%;left:22%}
-.pin{position:absolute;top:43%;left:48%;width:17px;height:17px;background:#1e8b58;border:4px solid white;border-radius:50%;box-shadow:0 2px 8px #555}
-.mapfoot{position:absolute;bottom:0;left:0;right:0;padding:18px 16px 22px;background:#f8faf7;color:#1d2821;border-radius:20px 20px 0 0;box-shadow:0 -4px 20px #0002}.mapfoot strong{font-size:16px}.mapfoot p{margin:4px 0;color:#68756c;font-size:12px}
-.float{position:fixed;right:16px;bottom:116px;z-index:5}
-.bubble{border:0;border-radius:999px;background:#142019;color:white;box-shadow:0 6px 24px #0006;padding:10px 14px 10px 10px;display:flex;align-items:center;gap:9px;cursor:pointer}
-.logo{width:34px;height:34px;border-radius:50%;background:var(--green);color:#172116;display:grid;place-items:center;font-weight:900;font-size:17px}
-.bubble small{display:block;color:#c2d0c6;font-size:10px}.bubble b{font-size:13px}
-.panel{display:none;width:min(310px,calc(100vw - 32px));background:#121b16;border:1px solid #3b4b40;border-radius:18px;padding:15px;box-shadow:0 12px 38px #0008;color:#f3f6f3}
-.panel.open{display:block}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.panelhead b{font-size:13px;letter-spacing:.4px}.close{background:transparent;border:0;color:#aab8ae;font-size:21px;cursor:pointer}
-.eyebrow{font-size:10px;color:#9eaea3;letter-spacing:.7px}.net{font-size:30px;font-weight:850;color:var(--green);margin:2px 0 8px}.summary{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #2d3b32;padding-top:10px;margin-top:9px;font-size:12px}.summary span{color:#9eaea3}.hint{font-size:11px;color:#aab8ae;margin:11px 0 13px}
-.actions{display:flex;gap:8px}.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:750;cursor:pointer;font-size:12px}.primary{background:var(--green);color:#14200f;flex:1}.secondary{background:#29362e;color:#eef5ef;border:1px solid #405047}
-.details{display:none;border-top:1px solid #2d3b32;margin-top:12px;padding-top:10px}.details.show{display:block}.detailrow{display:flex;justify-content:space-between;font-size:12px;padding:4px 0}.detailrow span{color:#9eaea3}
-.toast{display:none;position:fixed;z-index:9;bottom:22px;left:50%;transform:translateX(-50%);background:#eef7eb;color:#152017;padding:11px 14px;border-radius:12px;font-weight:650;font-size:12px;max-width:90%;box-shadow:0 5px 20px #0004}
-.note{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#17221cdd;color:#eaf3eb;border:1px solid #46564a;border-radius:99px;padding:7px 12px;font-size:10px;white-space:nowrap}
-@media(min-width:700px){.float{right:28px;bottom:130px}.mapfoot{max-width:560px;left:50%;transform:translateX(-50%);bottom:20px;border-radius:20px}}
+:root{--bg:#101713;--panel:#18221c;--line:#344239;--muted:#9aa79f;--green:#b5f477;--amber:#ffd27a;--red:#ff8c82}
+*{box-sizing:border-box}body{margin:0;background:#dce4dc;color:#f4f7f3;font:14px/1.4 system-ui,-apple-system,sans-serif;min-height:100vh}
+.map{position:fixed;inset:0;background-color:#dce4dc;background-image:linear-gradient(28deg,transparent 47%,#c2ccc0 48%,#c2ccc0 50%,transparent 51%),linear-gradient(112deg,transparent 46%,#c2ccc0 47%,#c2ccc0 49%,transparent 50%),linear-gradient(5deg,transparent 45%,#cbd4ca 46%,#cbd4ca 48%,transparent 49%);background-size:190px 150px,230px 190px,170px 210px}
+.road{position:absolute;background:#fff;border:1px solid #c8d0c7}.r1{width:130%;height:19px;top:34%;left:-10%;transform:rotate(-13deg)}.r2{width:120%;height:17px;top:67%;left:-10%;transform:rotate(19deg)}.r3{height:130%;width:18px;left:65%;top:-10%;transform:rotate(17deg)}
+.maplabel{position:absolute;color:#778278;font-size:11px;font-weight:700}.l1{top:19%;left:12%}.l2{top:51%;right:9%}.l3{bottom:18%;left:22%}.pin{position:absolute;top:43%;left:48%;width:17px;height:17px;background:#198b57;border:4px solid white;border-radius:50%;box-shadow:0 2px 8px #555}
+.top{position:fixed;top:0;left:0;right:0;z-index:2;height:58px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#101713ed;color:#fff;border-bottom:1px solid #303b35}.brand{font-weight:850;letter-spacing:.5px}.status{font-size:11px;color:var(--green)}
+.homecard{position:fixed;bottom:0;left:0;right:0;background:#f8faf7;color:#1d2821;padding:17px 18px calc(20px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -4px 20px #0002}.homecard b{font-size:16px}.homecard p{margin:4px 0 0;color:#68756c;font-size:12px}
+.float{position:fixed;right:15px;bottom:118px;z-index:5}.bubble{border:0;border-radius:999px;background:#142019;color:white;box-shadow:0 6px 24px #0006;padding:9px 14px 9px 9px;display:flex;align-items:center;gap:9px;cursor:pointer}.logo{width:35px;height:35px;border-radius:50%;background:var(--green);color:#172116;display:grid;place-items:center;font-weight:900;font-size:17px}.bubble small{display:block;color:#c2d0c6;font-size:10px}.bubble b{font-size:13px}
+.panel{display:none;width:min(355px,calc(100vw - 28px));max-height:min(76vh,690px);overflow:auto;background:#121b16;border:1px solid #3b4b40;border-radius:19px;padding:15px;box-shadow:0 12px 38px #0009;color:#f3f6f3}.panel.open{display:block}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.panelhead b{font-size:12px;letter-spacing:.6px}.close{background:transparent;border:0;color:#aab8ae;font-size:22px;cursor:pointer}
+.eyebrow{font-size:10px;color:#9eaea3;letter-spacing:.7px}.goal{display:flex;justify-content:space-between;align-items:end}.goal strong{font-size:25px;color:var(--green)}.goal span{font-size:11px;color:var(--muted)}.progress{height:6px;background:#2b3930;border-radius:8px;margin:8px 0 13px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--green)}
+.recommend{background:#202d24;border:1px solid #435544;border-radius:13px;padding:12px;margin:9px 0}.rec-title{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.6px}.recommend h2{font-size:17px;margin:5px 0}.recommend p{font-size:12px;color:#c1cdc4;margin:4px 0 0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.chip{font-size:10px;padding:5px 8px;border-radius:99px;background:#304035;color:#e5eee6}
+.actions{display:flex;gap:8px;margin-top:11px}.btn{border:0;border-radius:10px;padding:11px 12px;font-weight:750;cursor:pointer;font-size:12px}.primary{background:var(--green);color:#14200f;flex:1}.secondary{background:#29362e;color:#eef5ef;border:1px solid #405047}
+.section{border-top:1px solid #2d3b32;margin-top:13px;padding-top:12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sectionhead b{font-size:12px}.sectionhead small{font-size:10px;color:var(--muted)}.metricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.metric{background:#202b24;padding:9px;border-radius:10px}.metric span{display:block;font-size:10px;color:var(--muted)}.metric b{font-size:13px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{font-size:10px;color:#aebbb1;display:block}input,select{width:100%;margin-top:4px;background:#202b24;border:1px solid #3b4a40;border-radius:8px;padding:9px;color:#f3f6f3;font:12px system-ui} .wide{grid-column:1/-1}
+.result{font-size:12px;line-height:1.5;color:#dce8df;background:#202b24;border-radius:10px;padding:10px;margin-top:9px}.muted{color:var(--muted)}.tag{font-size:10px;font-weight:800}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+.toast{display:none;position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);background:#eef7eb;color:#152017;padding:11px 14px;border-radius:12px;font-weight:650;font-size:12px;max-width:90%;box-shadow:0 5px 20px #0004}
+@media(min-width:700px){.float{right:28px;bottom:130px}.homecard{max-width:560px;left:50%;transform:translateX(-50%);bottom:20px;border-radius:20px}}
 </style></head><body>
-<div class="app"><header class="top"><div class="brand">UBER <span style="font-weight:400;color:#aab6ae">· CONDUCTOR</span></div><div class="online">● En línea</div></header>
-<div class="map"><div class="road r1"></div><div class="road r2"></div><div class="road r3"></div><span class="maplabel l1">ADROGUÉ</span><span class="maplabel l2">LOMAS DE ZAMORA</span><span class="maplabel l3">AV. ESPORA</span><div class="pin"></div></div>
-<div class="note">VISTA DE EJEMPLO · PANTALLA SIMULADA</div>
-<div class="mapfoot"><strong>Estás conectado</strong><p>Esperando solicitudes de viaje…</p></div></div>
+<div class="map"><div class="road r1"></div><div class="road r2"></div><div class="road r3"></div><span class="maplabel l1">BURZACO</span><span class="maplabel l2">ADROGUÉ</span><span class="maplabel l3">LOMAS DE ZAMORA</span><div class="pin"></div></div>
+<header class="top"><div class="brand">COPILOTO <span style="font-weight:400;color:#aab6ae">· CONDUCTOR</span></div><div class="status">● MODO DEMO</div></header>
+<div class="homecard"><b>Tu jornada, con menos vueltas.</b><p>El copiloto compara ganancia neta, tiempo, kilómetros vacíos y demanda probable del destino.</p></div>
 <div class="float">
-<button class="bubble" id="bubble" onclick="togglePanel()"><span class="logo">C</span><span><b>Copiloto</b><small>Asistente discreto</small></span></button>
-<section class="panel" id="panel"><div class="panelhead"><b>◉ COPILOTO</b><button class="close" onclick="togglePanel()" aria-label="Cerrar">×</button></div>
-<div class="eyebrow">GANANCIA NETA ESTIMADA</div><div class="net" id="net">$5.420</div>
-<div class="summary"><div><span>Distancia</span><br><b>10,2 km</b></div><div><span>Tiempo</span><br><b>25 min</b></div><div><span>Neto/hora</span><br><b id="hourly">$13.008</b></div></div>
-<p class="hint" id="hint">La oferta supera tus mínimos configurados.</p>
-<div class="actions"><button class="btn primary" onclick="showDetails()">Ver análisis</button><button class="btn secondary" onclick="hidePanel()">Ocultar</button></div>
-<div class="details" id="details"><div class="detailrow"><span>Pago estimado</span><b>$9.800</b></div><div class="detailrow"><span>Combustible + desgaste</span><b>$4.380</b></div><div class="detailrow"><span>Neto por kilómetro</span><b>$531</b></div><div class="detailrow"><span>Origen → destino</span><b>Adrogué → Lomas</b></div></div>
+<button class="bubble" id="bubble" onclick="togglePanel()"><span class="logo">C</span><span><b>Copiloto</b><small>Tu próximo movimiento</small></span></button>
+<section class="panel" id="panel"><div class="panelhead"><b>◉ ASISTENTE DE VIAJE</b><button class="close" onclick="hidePanel()" aria-label="Cerrar">×</button></div>
+<div class="goal"><div><div class="eyebrow">OBJETIVO NETO DEL DÍA</div><strong id="goalAmount">$60.000</strong></div><span id="goalProgress">0 de 3 viajes</span></div><div class="progress"><i id="progressBar"></i></div>
+<div class="recommend"><div class="rec-title">RECOMENDACIÓN DEL RADAR · DEMO</div><h2 id="recommendTitle">Buscá un viaje hacia Adrogué</h2><p id="recommendText">Priorizá destinos con movimiento probable en un radio de 3 km. No aceptes solo por el precio.</p><div class="chips"><span class="chip" id="demandChip">Demanda: ejemplo media-alta</span><span class="chip" id="radiusChip">Radio 3 km</span></div></div>
+<div class="metricgrid"><div class="metric"><span>Meta bruta</span><b id="grossTarget">$80.000</b></div><div class="metric"><span>Viajes objetivo</span><b id="tripTarget">3 × $20k</b></div><div class="metric"><span>Auto</span><b>208 1.5</b></div></div>
+<div class="actions"><button class="btn primary" onclick="showOffer()">Evaluar una oferta</button><button class="btn secondary" onclick="showSettings()">Ajustes</button></div>
+<div class="section" id="offerSection" hidden><div class="sectionhead"><b>Evaluar oferta</b><small>Ingresá lo que muestra Uber</small></div>
+<form id="offerForm">
+<label>Pago ofrecido ($)<input id="fare" type="number" value="20000" min="0"></label>
+<label>Km del viaje<input id="tripKm" type="number" value="12" min="0" step=".1"></label>
+<label>Km hasta pasajero<input id="pickupKm" type="number" value="2" min="0" step=".1"></label>
+<label>Duración (min)<input id="minutes" type="number" value="30" min="1"></label>
+<label class="wide">Destino / zona<select id="zone"><option value="adro">Adrogué</option><option value="bur">Burzaco</option><option value="lomas">Lomas de Zamora</option><option value="ban">Banfield</option><option value="long">Longchamps</option></select></label>
+<button class="btn primary wide" type="submit">Calcular conveniencia</button></form><div class="result" id="offerResult">El cálculo es orientativo; falta conocer el recorrido posterior y las ofertas reales disponibles.</div></div>
+<div class="section" id="settingsSection" hidden><div class="sectionhead"><b>Tu criterio de trabajo</b><small>Se guarda en este dispositivo</small></div>
+<form id="settingsForm">
+<label>Pago mínimo ($)<input id="minFare" type="number" value="20000"></label>
+<label>Meta neta diaria ($)<input id="dailyGoal" type="number" value="60000"></label>
+<label>Radio de búsqueda (km)<input id="radius" type="number" value="3" min="1" max="20"></label>
+<label>Nafta súper ($/L)<input id="fuelPrice" type="number" value="2206"></label>
+<label>Consumo urbano (L/100 km)<input id="consumption" type="number" value="9.5" step=".1"></label>
+<label>Comisión estimada (%)<input id="commission" type="number" value="25" min="0" max="60"></label>
+<button class="btn primary wide" type="submit">Guardar ajustes</button></form><p class="muted" style="font-size:10px">Valores iniciales editables. La comisión real se reemplaza por la que muestre tu cuenta.</p></div>
+<div class="section"><div class="sectionhead"><b>Qué analiza</b><small>Sin aceptar viajes por vos</small></div><div class="result">① Ganancia estimada por hora<br>② Costo de acercarte al pasajero + viaje<br>③ Demanda histórica de la zona de destino<br>④ Posibilidad de encadenar otro viaje o volver hacia Burzaco<br><br><span class="muted">Hoy funciona con datos de ejemplo y carga manual. No está conectado a Uber ni lee sus cuentas.</span></div></div>
 </section></div><div class="toast" id="toast"></div>
 <script>
-function togglePanel(){document.getElementById('panel').classList.toggle('open');document.getElementById('bubble').style.display=document.getElementById('panel').classList.contains('open')?'none':'flex'}
-function hidePanel(){document.getElementById('panel').classList.remove('open');document.getElementById('bubble').style.display='flex';document.getElementById('details').classList.remove('show')}
-function showDetails(){document.getElementById('details').classList.toggle('show')}
+const defaults={minFare:20000,dailyGoal:60000,radius:3,fuelPrice:2206,consumption:9.5,commission:25};
+let cfg={...defaults};let zones={};
+async function init(){try{const [c,z]=await Promise.all([fetch('./config.json').then(r=>r.json()),fetch('./data/zonas.json').then(r=>r.json())]);cfg={...defaults,...c};zones=z.zones||{}}catch(e){zones={adro:{label:'Adrogué',demand:0.68,avgTrips:8},bur:{label:'Burzaco',demand:0.62,avgTrips:7},lomas:{label:'Lomas de Zamora',demand:0.78,avgTrips:10},ban:{label:'Banfield',demand:0.73,avgTrips:9},long:{label:'Longchamps',demand:0.42,avgTrips:4}}}
+try{cfg={...cfg,...JSON.parse(localStorage.getItem('copilotoConfig')||'{}')}}catch(e){};fillSettings();updateGoal();document.getElementById('radiusChip').textContent='Radio '+cfg.radius+' km'}
+function money(n){return new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(n)}
+function fillSettings(){for(const k of Object.keys(defaults)){const el=document.getElementById(k);if(el)el.value=cfg[k]}}
+function updateGoal(){document.getElementById('goalAmount').textContent=money(cfg.dailyGoal);document.getElementById('grossTarget').textContent=money(cfg.minFare*3/(1-cfg.commission/100));document.getElementById('tripTarget').textContent='3 × '+money(cfg.minFare);document.getElementById('radiusChip').textContent='Radio '+cfg.radius+' km'}
+function togglePanel(){const p=document.getElementById('panel');p.classList.toggle('open');document.getElementById('bubble').style.display=p.classList.contains('open')?'none':'flex'}
+function hidePanel(){document.getElementById('panel').classList.remove('open');document.getElementById('bubble').style.display='flex'}
+function showOffer(){document.getElementById('settingsSection').hidden=true;document.getElementById('offerSection').hidden=!document.getElementById('offerSection').hidden}
+function showSettings(){document.getElementById('offerSection').hidden=true;document.getElementById('settingsSection').hidden=!document.getElementById('settingsSection').hidden}
+document.getElementById('offerForm').addEventListener('submit',e=>{e.preventDefault();const fare=+fareEl.value,km=+document.getElementById('tripKm').value+ +document.getElementById('pickupKm').value,min=+document.getElementById('minutes').value,zone=zones[document.getElementById('zone').value]||{label:'Zona',demand:.5,avgTrips:5};const commission=fare*cfg.commission/100,fuel=km*cfg.consumption/100*cfg.fuelPrice,cost=fuel+commission,net=fare-cost,hourly=net/(min/60),demand=zone.demand;const ok=fare>=cfg.minFare&&demand>=.6&&hourly>=cfg.dailyGoal/8;const title=ok?'Puede convenir, sujeto a continuidad':'No alcanza tus criterios';document.getElementById('offerResult').innerHTML='<b class="'+(ok?'good':'warn')+'">'+title+'</b><br>Te quedarían aprox. <b>'+money(net)+'</b> antes de mantenimiento e impuestos.<br>Rendimiento: <b>'+money(hourly)+'/h</b> · Comisión estimada: '+money(commission)+' · Nafta estimada: '+money(fuel)+'.<br>Destino: '+zone.label+' · Índice de demanda de ejemplo: '+Math.round(demand*100)+'/100 ('+zone.avgTrips+' solicitudes/hora simuladas).<br><span class="muted">No incluye kilómetros posteriores vacíos ni confirma viajes disponibles. El índice es ficticio hasta cargar datos reales.</span>'})
+const fareEl=document.getElementById('fare');
+document.getElementById('settingsForm').addEventListener('submit',e=>{e.preventDefault();for(const k of Object.keys(defaults))cfg[k]=+document.getElementById(k).value;localStorage.setItem('copilotoConfig',JSON.stringify(cfg));updateGoal();document.getElementById('settingsSection').hidden=true;toast('Ajustes guardados en este dispositivo')});
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+init();
 </script></body></html>
