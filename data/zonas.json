@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "notice": "Datos ficticios de interfaz. Reemplazar por observaciones reales; no representan demanda real de Uber.",
+  "zones": {
+    "adro": {
+      "label": "Adrogué",
+      "demand": 0.68,
+      "avgTrips": 8
+    },
+    "bur": {
+      "label": "Burzaco",
+      "demand": 0.62,
+      "avgTrips": 7
+    },
+    "lomas": {
+      "label": "Lomas de Zamora",
+      "demand": 0.78,
+      "avgTrips": 10
+    },
+    "ban": {
+      "label": "Banfield",
+      "demand": 0.73,
+      "avgTrips": 9
+    },
+    "long": {
+      "label": "Longchamps",
+      "demand": 0.42,
+      "avgTrips": 4
+    }
+  }
+}
