@@ -1,22 +1,22 @@
-# Copiloto · Radar de viajes
+# Ruta · Copiloto de viajes
 
-Web app móvil estática para evaluar ofertas y planificar una jornada de conducción.
+Web app móvil estática con interfaz inspirada en AgilTienda: fondo claro, acento naranja, tipografía Figtree, navegación inferior y acciones directas.
 
-## Estructura
-- `index.html`: interfaz flotante y lógica frontend.
-- `config.json`: criterios iniciales editables.
-- `data/zonas.json`: datos de zonas de ejemplo (ficticios).
+## Funciones
+- Evaluación manual de ofertas por ingreso, comisión, combustible, kilómetros y tiempo.
+- Cálculo de neto estimado y neto por hora.
+- Registro de viajes y observaciones de ofertas vistas en la segunda cuenta.
+- Estadísticas por zona basadas exclusivamente en observaciones propias.
+- Prioridad: rentabilidad por hora, continuidad de demanda y regreso hacia Burzaco.
+- Configuración inicial: Peugeot 208 1.5 TU4M 2014, mínimo $20.000, objetivo bruto diario $60.000, radio 3 km.
+- Exportación de registros en JSON; datos locales en el dispositivo.
 
-## Estado actual
-- Demo funcional con carga manual de ofertas.
-- Calcula comisión estimada, combustible, neto y neto/hora.
-- Permite configurar tarifa mínima, objetivo, radio, combustible, consumo y comisión.
-- Guarda ajustes en localStorage del dispositivo.
-- No inicia sesión en Uber, no lee cuentas, no extrae ofertas ni acepta viajes.
-- Los índices de demanda son ficticios: no deben usarse para decidir viajes reales.
+## Límites explícitos
+- No está conectado a Uber ni lee automáticamente ninguna de las dos cuentas.
+- No acepta viajes ni promete demanda futura.
+- La comisión se ingresa por oferta; combustible y consumo son parámetros editables.
+- No se precargan índices de demanda inventados. El historial se construye con observaciones reales ingresadas por el usuario.
+- No incluye aún mapas reales, overlay sobre Uber ni ubicación en segundo plano.
 
-## Próxima integración
-Sustituir el archivo JSON de ejemplo por datos legítimamente disponibles (exportación/registro manual o API autorizada), guardar observaciones por zona y franja horaria, y crear un motor de puntuación que priorice ganancia neta por hora, demanda observada, kilómetros vacíos y regreso hacia Burzaco.
-
-## Migración a Flutter
-Mantener los mismos contratos JSON. En Flutter, mover el cálculo a una clase de dominio pura y reemplazar localStorage por almacenamiento local (por ejemplo, SQLite/SharedPreferences). La interfaz puede reconstruirse como overlay solo si Android concede los permisos correspondientes.
+## Migración futura
+La lógica y los registros se mantienen en JSON para trasladarlos a Flutter. La versión Android podrá implementar un servicio flotante y permisos de ubicación cuando se desarrolle esa etapa.
