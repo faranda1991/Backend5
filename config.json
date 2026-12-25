@@ -4,9 +4,9 @@
   "radius": 3,
   "fuelPrice": 2206,
   "consumption": 9.5,
-  "commission": 25,
   "homeBase": "Burzaco, Buenos Aires",
   "vehicle": "Peugeot 208 1.5 TU4M 2014",
   "minPassengerRating": 4.9,
-  "workStrategy": "max_net_per_hour_with_destination_demand"
+  "strategy": "max_net_per_hour_then_destination_continuity_then_return_home",
+  "dataMode": "manual_observations_only"
 }
